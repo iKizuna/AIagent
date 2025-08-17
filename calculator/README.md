@@ -1,0 +1,1 @@
+I can list files and directories, read file contents, execute Python files with optional arguments, and write or overwrite files. All paths I work with are relative to the working directory.
