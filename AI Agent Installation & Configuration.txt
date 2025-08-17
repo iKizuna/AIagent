@@ -1,0 +1,127 @@
+AI Agent Installation & Configuration Guide
+
+This guide will help you set up the complete AI Agent with Excel reading, email monitoring, and Gmail draft creation capabilities from scratch on a new computer.
+Prerequisites
+
+    Python 3.8 or higher
+    Gmail account
+    Google Cloud Console access
+    Basic command line knowledge
+
+Step 1: Install Required Software
+Install UV (Python Package Manager)
+
+# On Linux/WSL
+curl -LsSf https://astral.sh/uv/install.sh | sh
+
+# On Windows
+powershell -c "irm https://astral.sh/uv/install.ps1 | iex"
+
+# On macOS
+curl -LsSf https://astral.sh/uv/install.sh | sh
+
+Install Git (if not already installed)
+
+# Ubuntu/Debian
+sudo apt update && sudo apt install git
+
+# macOS
+brew install git
+
+# Windows
+# Download from https://git-scm.com/download/win
+
+Step 2: Create Project Structure
+
+# Create main project directory
+mkdir AIagent
+cd AIagent
+
+# Create subdirectories
+mkdir calculator
+mkdir calculator/read_excel_files
+mkdir functions
+
+# Create files
+touch main.py
+touch .env
+touch .gitignore
+touch functions/__init__.py
+
+Step 3: Initialize Python Project
+
+# Initialize UV project
+uv init
+
+# Install required packages
+uv add google-generativeai
+uv add pandas
+uv add openpyxl
+uv add python-dotenv
+uv add google-auth
+uv add google-auth-oauthlib
+uv add google-auth-httplib2
+uv add google-api-python-client
+
+Step 4: Set Up Google AI API
+Get Gemini API Key
+
+    Go to Google AI Studio
+    Create a new API key
+    Copy the key
+
+Add to .env file
+
+# AI API
+GEMINI_API_KEY=your-gemini-api-key-here
+
+# Gmail IMAP (for reading emails)
+EMAIL_ADDRESS=your-email@gmail.com
+EMAIL_PASSWORD=your-16-character-app-password
+IMAP_SERVER=imap.gmail.com
+IMAP_PORT=993
+
+Step 5: Set Up Gmail Access
+Enable 2-Factor Authentication
+
+    Go to Google Account Security
+    Enable "2-Step Verification"
+    Follow the setup process
+
+Generate App Password for IMAP
+
+    In Google Account Security
+    Go to "App passwords"
+    Generate password for "Mail"
+    Copy the 16-character password
+    Add to .env file as EMAIL_PASSWORD
+
+Step 6: Set Up Gmail API (for Draft Creation)
+Create Google Cloud Project
+
+    Go to Google Cloud Console
+    Create new project or select existing
+    Note the project name
+
+Enable Gmail API
+
+    Go to "APIs & Services" → "Library"
+    Search "Gmail API"
+    Click "Enable"
+
+Create OAuth Credentials
+
+    Go to "APIs & Services" → "Credentials"
+    Click "Create Credentials" → "OAuth 2.0 Client IDs"
+    Choose "Desktop application"
+    Name it "AI Agent"
+    Download the JSON file
+    Save as ./calculator/gmail_credentials.json
+
+Configure OAuth Consent Screen
+
+    Go to "APIs & Services" → "OAuth consent screen"
+    Choose "External" user type
+    Fill required fields
+    Add your email as test user
+    Add scope: https://www.googleapis.com/auth/gmail.compose

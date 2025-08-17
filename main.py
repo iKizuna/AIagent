@@ -5,6 +5,7 @@ from google import genai
 from google.genai import types
 from functions.available_functions import available_functions
 from functions.call_function import call_function
+from functions.read_emails import schema_read_emails
 
 
 def main():

@@ -2,9 +2,16 @@
 __pycache__/
 *.py[oc]
 build/
+calculator/gmail_credentials.json
+calculator/gmail_token.json
 dist/
 wheels/
 *.egg-info
+*.pyc
+*.pyo
+*.pyd
+.Python
+*:Zone.Identifie
 
 # Virtual environments
 .venv

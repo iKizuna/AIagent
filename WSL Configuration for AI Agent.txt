@@ -1,0 +1,299 @@
+WSL Configuration for AI Agent
+
+This section covers setting up Windows Subsystem for Linux (WSL) to work with the AI Agent application.
+Step 1: Install WSL
+Enable WSL Feature
+
+Open PowerShell as Administrator and run:
+
+# Enable WSL feature
+dism.exe /online /enable-feature /featurename:Microsoft-Windows-Subsystem-Linux /all /norestart
+
+# Enable Virtual Machine Platform
+dism.exe /online /enable-feature /featurename:VirtualMachinePlatform /all /norestart
+
+# Restart your computer
+shutdown /r /t 0
+
+Install WSL 2
+
+After restart, open PowerShell as Administrator:
+
+# Set WSL 2 as default version
+wsl --set-default-version 2
+
+# Install Ubuntu (recommended distribution)
+wsl --install -d Ubuntu
+
+Alternative: Install from Microsoft Store
+
+    Open Microsoft Store
+    Search "Ubuntu" or "Ubuntu 22.04 LTS"
+    Click "Install"
+
+Step 2: Initial WSL Setup
+First Launch
+
+    Launch Ubuntu from Start Menu
+    Wait for installation to complete
+    Create username and password when prompted
+
+Update System
+
+# Update package list
+sudo apt update
+
+# Upgrade installed packages
+sudo apt upgrade -y
+
+# Install essential tools
+sudo apt install -y curl wget git build-essential
+
+Step 3: Install Python and UV in WSL
+Install Python
+
+# Install Python 3.11 (recommended)
+sudo apt install -y python3.11 python3.11-pip python3.11-venv
+
+# Set Python 3.11 as default
+sudo update-alternatives --install /usr/bin/python3 python3 /usr/bin/python3.11 1
+sudo update-alternatives --install /usr/bin/python python /usr/bin/python3.11 1
+
+Install UV Package Manager
+
+# Install UV
+curl -LsSf https://astral.sh/uv/install.sh | sh
+
+# Add UV to PATH (add to ~/.bashrc for permanent)
+export PATH="$HOME/.local/bin:$PATH"
+
+# Reload shell configuration
+source ~/.bashrc
+
+# Verify installation
+uv --version
+
+Step 4: Configure File System Access
+Understanding WSL File System
+
+    WSL files: /home/username/ (Linux file system)
+    Windows files: /mnt/c/Users/YourName/ (Windows file system)
+    Recommended: Work in WSL file system for better performance
+
+Create Project Directory
+
+# Navigate to home directory
+cd ~
+
+# Create AI Agent project
+mkdir AIagent
+cd AIagent
+
+# Verify location
+pwd  # Should show: /home/yourusername/AIagent
+
+Step 5: Configure Git in WSL
+Set Git Configuration
+
+# Configure Git with your information
+git config --global user.name "Your Name"
+git config --global user.email "your.email@gmail.com"
+
+# Verify configuration
+git config --list
+
+Optional: SSH Key Setup
+
+# Generate SSH key for GitHub (optional)
+ssh-keygen -t ed25519 -C "your.email@gmail.com"
+
+# Start SSH agent
+eval "$(ssh-agent -s)"
+
+# Add SSH key
+ssh-add ~/.ssh/id_ed25519
+
+# Display public key (copy to GitHub)
+cat ~/.ssh/id_ed25519.pub
+
+Step 6: WSL-Specific Environment Setup
+Create .bashrc Aliases (Optional)
+
+Add to ~/.bashrc:
+
+# AI Agent aliases
+alias aiagent='cd ~/AIagent && uv run main.py'
+alias aidir='cd ~/AIagent'
+
+# Python aliases
+alias python='python3'
+alias pip='pip3'
+
+# Reload bashrc
+alias reload='source ~/.bashrc'
+
+Apply changes:
+
+source ~/.bashrc
+
+Step 7: Browser Integration for OAuth
+Install Browser Support
+
+# Install xdg-utils for browser opening
+sudo apt install -y xdg-utils
+
+# For GUI applications (optional)
+sudo apt install -y ubuntu-desktop-minimal
+
+Configure Default Browser
+
+# Set default browser (if you have GUI)
+xdg-settings set default-web-browser google-chrome.desktop
+
+# Or use Windows browser from WSL
+echo 'export BROWSER="/mnt/c/Program Files/Google/Chrome/Application/chrome.exe"' >> ~/.bashrc
+source ~/.bashrc
+
+Step 8: File Permissions and Access
+Set Proper Permissions
+
+# Navigate to project directory
+cd ~/AIagent
+
+# Set permissions for scripts
+chmod +x main.py
+
+# Set permissions for credential files (when created)
+chmod 600 .env
+chmod 600 calculator/gmail_credentials.json  # When you create it
+
+Windows File Access from WSL
+
+# Access Windows Documents folder
+cd /mnt/c/Users/YourWindowsUsername/Documents/
+
+# Copy files from Windows to WSL (example)
+cp /mnt/c/Users/YourName/Downloads/credentials.json ~/AIagent/calculator/gmail_credentials.json
+
+Step 9: Testing WSL Setup
+Test Python and UV
+
+# Test Python
+python --version  # Should show Python 3.11.x
+
+# Test UV
+uv --version
+
+# Test pip
+pip --version
+
+Test File System
+
+# Create test file
+echo "Hello from WSL" > test.txt
+
+# Verify file creation
+ls -la test.txt
+
+# Remove test file
+rm test.txt
+
+Step 10: WSL Performance Optimization
+Configure WSL Settings
+
+Create/edit C:\Users\YourName\.wslconfig on Windows:
+
+[wsl2]
+memory=4GB
+processors=2
+swap=2GB
+
+Restart WSL
+
+In PowerShell (as Administrator):
+
+# Restart WSL
+wsl --shutdown
+wsl
+
+Step 11: Troubleshooting Common WSL Issues
+Issue: Command not found
+
+# Reload PATH
+source ~/.bashrc
+
+# Or add to PATH manually
+export PATH="$HOME/.local/bin:$PATH"
+
+Issue: Permission denied
+
+# Fix file permissions
+chmod +x filename
+
+# Or for directories
+chmod -R 755 directory_name
+
+Issue: Can't access Windows files
+
+# Windows C: drive is mounted at
+ls /mnt/c/
+
+# Your user folder
+ls /mnt/c/Users/YourWindowsUsername/
+
+Issue: Browser won't open for OAuth
+
+# Copy the OAuth URL manually and paste in Windows browser
+# Or install wslu for better integration
+sudo apt install wslu
+
+# Then use wslview to open URLs
+wslview "https://example.com"
+
+Step 12: Complete Installation Verification
+Run Full Test
+
+# Navigate to project directory
+cd ~/AIagent
+
+# Test basic functionality (after setting up all files)
+uv run main.py "hello"
+
+# Test with verbose output
+uv run main.py "test message" --verbose
+
+Check All Components
+
+# Verify all required files exist
+ls -la
+ls -la functions/
+ls -la calculator/
+ls -la calculator/read_excel_files/
+
+# Check environment variables
+cat .env  # Should show your configuration (passwords will be visible)
+
+Next Steps
+
+After completing WSL setup:
+
+    Continue with the main AI Agent installation guide
+    Follow Step 7+ from the main installation instructions
+    All commands in the main guide should work in your WSL environment
+
+WSL Commands Reference
+
+# WSL management (run in Windows PowerShell)
+wsl --list --verbose          # List installed distributions
+wsl --shutdown               # Shutdown all WSL instances
+wsl --terminate Ubuntu       # Terminate specific distribution
+wsl --export Ubuntu backup.tar  # Backup WSL instance
+wsl --import Ubuntu2 C:\WSL backup.tar  # Restore from backup
+
+# File system navigation
+cd ~                         # Go to home directory
+cd /mnt/c/                  # Access Windows C: drive
+pwd                         # Show current directory
+ls -la                      # List files with details
+
+Your WSL environment is now ready for the AI Agent application!
