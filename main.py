@@ -5,7 +5,15 @@ from google import genai
 from google.genai import types
 from functions.available_functions import available_functions
 from functions.call_function import call_function
+# Import all function schemas
+from functions.get_files_info import schema_get_files_info
+from functions.get_file_content import schema_get_file_content
+from functions.write_file import schema_write_file
+from functions.run_python import schema_run_python_file
+from functions.read_excel import schema_read_excel
 from functions.read_emails import schema_read_emails
+from functions.create_email_draft import schema_create_email_draft
+from functions.handle_quotation_request import schema_handle_quotation_request
 
 
 def main():
@@ -23,6 +31,10 @@ def main():
     - Read file contents
     - Execute Python files with optional arguments
     - Write or overwrite files
+    - Read Excel files with matrix pricing structure
+    - Read emails via IMAP
+    - Create Gmail drafts
+    - Handle quotation requests automatically
 
     All paths you provide should be relative to the working directory. You do not need to specify the working directory in your function calls as it is automatically injected for security reasons.
     """
@@ -55,7 +67,7 @@ def main():
                 model='models/gemini-2.5-flash', 
                 contents=messages,
                 config=types.GenerateContentConfig(
-                    tools=[available_functions], # assumes you defined available_functions earlier
+                    tools=[available_functions], # Now uses the properly defined available_functions
                     system_instruction=system_prompt
                 ),
             )

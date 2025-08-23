@@ -2,8 +2,6 @@
 __pycache__/
 *.py[oc]
 build/
-calculator/gmail_credentials.json
-calculator/gmail_token.json
 dist/
 wheels/
 *.egg-info
@@ -11,9 +9,49 @@ wheels/
 *.pyo
 *.pyd
 .Python
-*:Zone.Identifie
 
 # Virtual environments
-.venv
+.venv/
 venv/
 .env
+
+# Sensitive files
+calculator/gmail_credentials.json
+calculator/gmail_token.json
+calculator/processed_emails.json
+
+# Windows/WSL files
+*:Zone.Identifier
+Thumbs.db
+Desktop.ini
+
+# macOS files
+.DS_Store
+.AppleDouble
+.LSOverride
+
+# IDE/Editor files
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Logs and debug files
+*.log
+debug.log
+
+# Temporary files
+*.tmp
+*.temp
+temp/
+tmp/
+
+# Backup files
+*.bak
+*.backup
+*~
+
+# OS generated files
+.directory
+*.lnk
